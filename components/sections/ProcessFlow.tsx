@@ -17,59 +17,20 @@ interface ProcessStep {
   description: string;
 }
 
-// Per-step accent colours cycling through the brand palette
+// Single accent colour per step; amber is reserved for the progress line
 const accents = [
-  {
-    bg: "bg-brand-navy",
-    text: "text-brand-navy",
-    border: "border-brand-navy",
-    dot: "bg-brand-navy",
-  },
-  {
-    bg: "bg-brand-red",
-    text: "text-brand-red",
-    border: "border-brand-red",
-    dot: "bg-brand-red",
-  },
-  {
-    bg: "bg-brand-amber",
-    text: "text-brand-amber",
-    border: "border-brand-amber",
-    dot: "bg-brand-amber",
-  },
-  {
-    bg: "bg-brand-navy",
-    text: "text-brand-navy",
-    border: "border-brand-navy",
-    dot: "bg-brand-navy",
-  },
+  { bg: "bg-brand-navy", text: "text-brand-navy", border: "border-brand-navy", dot: "bg-brand-navy" },
+    { bg: "bg-brand-navy", text: "text-brand-navy", border: "border-brand-navy", dot: "bg-brand-navy" },
+  { bg: "bg-brand-navy", text: "text-brand-navy", border: "border-brand-navy", dot: "bg-brand-navy" },
+  { bg: "bg-brand-navy", text: "text-brand-navy", border: "border-brand-navy", dot: "bg-brand-navy" },
 ];
 
 function RegMark({ className = "" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 40 40"
-      className={className}
-      fill="none"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 40 40" className={className} fill="none" aria-hidden="true">
       <circle cx="20" cy="20" r="17" stroke="currentColor" strokeWidth="1" />
-      <line
-        x1="20"
-        y1="1"
-        x2="20"
-        y2="39"
-        stroke="currentColor"
-        strokeWidth="1"
-      />
-      <line
-        x1="1"
-        y1="20"
-        x2="39"
-        y2="20"
-        stroke="currentColor"
-        strokeWidth="1"
-      />
+      <line x1="20" y1="1" x2="20" y2="39" stroke="currentColor" strokeWidth="1" />
+      <line x1="1" y1="20" x2="39" y2="20" stroke="currentColor" strokeWidth="1" />
     </svg>
   );
 }
@@ -77,13 +38,11 @@ function RegMark({ className = "" }: { className?: string }) {
 // Reduced-motion fallback: simple stacked steps, each fading in on scroll
 function ProcessFlowSimple({ steps }: { steps: ProcessStep[] }) {
   return (
-    <section className="bg-white py-20 sm:py-24">
+    <section id="process" className="scroll-mt-20 bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <FadeIn className="mx-auto max-w-xl text-center mb-16">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-brand-red">
-            How We Work
-          </span>
-          <h2 className="mt-3 font-display text-3xl font-bold text-brand-navy sm:text-4xl">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-brand-navy">How We Work</span>
+          <h2 className="mt-3 font-display text-3xl font-bold text-brand-dark sm:text-4xl">
             From no brand to a brand people remember.
           </h2>
         </FadeIn>
@@ -92,17 +51,11 @@ function ProcessFlowSimple({ steps }: { steps: ProcessStep[] }) {
             const accent = accents[i % accents.length];
             return (
               <FadeIn key={step.id} delay={i * 0.1}>
-                <div
-                  className={`flex h-14 w-14 items-center justify-center rounded-full border-2 ${accent.border} bg-white font-display text-lg font-bold ${accent.text}`}
-                >
+                <div className={`flex h-14 w-14 items-center justify-center rounded-full border-2 ${accent.border} bg-white font-display text-lg font-bold ${accent.text}`}>
                   0{step.stepNumber}
                 </div>
-                <h3 className="mt-4 font-display text-lg font-bold text-brand-navy">
-                  {step.title}
-                </h3>
-                <p className="mt-2 font-body text-sm text-brand-slate">
-                  {step.description}
-                </p>
+                <h3 className="mt-4 font-display text-lg font-bold text-brand-dark">{step.title}</h3>
+                <p className="mt-2 font-body text-sm text-brand-slate">{step.description}</p>
               </FadeIn>
             );
           })}
@@ -140,6 +93,7 @@ function ProcessFlowScroll({ steps }: { steps: ProcessStep[] }) {
   return (
     // The section is N × 100vh tall so scrolling through it feels like paging through steps
     <section
+      id="process"
       ref={sectionRef}
       style={{ height: `${steps.length * 100}vh` }}
       className="relative"
@@ -148,13 +102,13 @@ function ProcessFlowScroll({ steps }: { steps: ProcessStep[] }) {
       <div className="sticky top-0 flex h-screen flex-col overflow-hidden bg-white">
         {/* Thin progress bar across the top */}
         <motion.div
-          className="h-0.5 origin-left bg-brand-red"
+          className="h-0.5 origin-left bg-brand-amber"
           style={{ scaleX: scrollYProgress }}
         />
 
         {/* Section label */}
         <div className="mx-auto w-full max-w-6xl px-4 pt-12 sm:px-6 lg:px-8">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-brand-red">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-brand-navy">
             How We Work
           </span>
         </div>
@@ -188,12 +142,10 @@ function ProcessFlowScroll({ steps }: { steps: ProcessStep[] }) {
                 transition={{ duration: 0.45, ease: "easeOut" }}
                 className="flex flex-col justify-center"
               >
-                <span
-                  className={`font-mono text-xs uppercase tracking-[0.2em] ${accent.text}`}
-                >
+                <span className={`font-mono text-xs uppercase tracking-[0.2em] ${accent.text}`}>
                   Step {active?.stepNumber} of {steps.length}
                 </span>
-                <h2 className="mt-4 font-display text-4xl font-extrabold text-brand-navy sm:text-5xl lg:text-6xl">
+                <h2 className="mt-4 font-display text-4xl font-extrabold text-brand-dark sm:text-5xl lg:text-6xl">
                   {active?.title}
                 </h2>
                 <p className="mt-5 max-w-md font-body text-base text-brand-slate sm:text-lg">

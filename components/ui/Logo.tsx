@@ -32,7 +32,7 @@ export function Logo({
   const imgEl = (
     <Image
       src={LOGO_SRC}
-      alt="Scribes Creative Solutions"
+      alt="Scribes Creative Solutions Logo"
       // next/image needs explicit dimensions for layout calculation.
       // For SVGs the pixel values only define the intrinsic aspect ratio;
       // the `h-auto w-auto` CSS + inline style control the real rendered size.
@@ -41,13 +41,19 @@ export function Logo({
       height={height}
       className={cn(
         "shrink-0 object-contain w-auto",
-        isDark &&
-          "[filter:drop-shadow(0_0_6px_rgba(255,255,255,0.12))_drop-shadow(0_1px_2px_rgba(0,0,0,0.4))]",
-        !isDark && "[filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.08))]",
+        !isDark && "[filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.08))]"
       )}
       style={{ height: `${height}px` }}
       priority
     />
+  );
+
+  // On dark surfaces the mark sits on a white chip, so it stays fully readable
+  // whatever colours the logo file uses (including deep blue).
+  const markEl = isDark ? (
+    <span className="inline-flex shrink-0 items-center rounded-lg bg-white px-2 py-1.5">{imgEl}</span>
+  ) : (
+    imgEl
   );
 
   // Vertical divider between logo image and wordmark text
@@ -55,7 +61,7 @@ export function Logo({
     <span
       className={cn(
         "mx-2.5 block w-px self-stretch",
-        isDark ? "bg-brand-paper/20" : "bg-brand-navy/15",
+        isDark ? "bg-brand-paper/20" : "bg-brand-navy/15"
       )}
       aria-hidden="true"
     />
@@ -66,7 +72,7 @@ export function Logo({
       <span
         className={cn(
           "font-display font-extrabold tracking-tight",
-          isDark ? "text-brand-red" : "text-brand-navy",
+          isDark ? "text-brand-paper" : "text-brand-dark"
         )}
         style={{ fontSize: Math.round(height * 0.52) }}
       >
@@ -75,7 +81,7 @@ export function Logo({
       <span
         className={cn(
           "mt-0.5 font-mono uppercase tracking-[0.15em]",
-          isDark ? "text-brand-paper" : "text-brand-slate",
+          isDark ? "text-brand-paper/50" : "text-brand-slate"
         )}
         style={{ fontSize: Math.round(height * 0.24) }}
       >
@@ -86,12 +92,12 @@ export function Logo({
 
   const content = showName ? (
     <span className={cn("flex items-center", className)}>
-      {imgEl}
+      {markEl}
       {divider}
       {nameEl}
     </span>
   ) : (
-    <span className={cn("inline-flex", className)}>{imgEl}</span>
+    <span className={cn("inline-flex", className)}>{markEl}</span>
   );
 
   if (!asLink) return content;

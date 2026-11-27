@@ -16,7 +16,7 @@ export const siteConfig: SiteConfig = {
   address: "Opposite Huduma Center Eldoret, Kenya", // TODO: exact street address for the map + LocalBusiness schema
   latitude: 0.5189776,
   longitude: 35.2713036,
-  facebookUrl: "https://facebook.com/scribescreativesolutions",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61595596377351",  
   instagramUrl: "https://instagram.com/scribescreativesolutions",
-  tiktokUrl: "https://tiktok.com/@scribescreativesolutions",
+  tiktokUrl: "https://tiktok.com/@scribescreative",
 };

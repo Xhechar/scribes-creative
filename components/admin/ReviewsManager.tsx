@@ -20,25 +20,13 @@ function StarRow({ rating }: { rating: number }) {
   return (
     <div className="flex gap-0.5">
       {Array.from({ length: 5 }).map((_, i) => (
-        <Star
-          key={i}
-          className={cn(
-            "h-3.5 w-3.5",
-            i < rating
-              ? "fill-brand-amber text-brand-amber"
-              : "fill-brand-navy/10 text-brand-navy/10",
-          )}
-        />
+        <Star key={i} className={cn("h-3.5 w-3.5", i < rating ? "fill-brand-sun text-brand-sun" : "fill-brand-navy/10 text-brand-navy/10")} />
       ))}
     </div>
   );
 }
 
-export function ReviewsManager({
-  initialReviews,
-}: {
-  initialReviews: Review[];
-}) {
+export function ReviewsManager({ initialReviews }: { initialReviews: Review[] }) {
   const [reviews, setReviews] = useState<Review[]>(initialReviews);
 
   async function setApproval(id: string, isApproved: boolean) {
@@ -48,9 +36,7 @@ export function ReviewsManager({
       body: JSON.stringify({ isApproved }),
     });
     if (res.ok) {
-      setReviews((prev) =>
-        prev.map((r) => (r.id === id ? { ...r, isApproved } : r)),
-      );
+      setReviews((prev) => prev.map((r) => (r.id === id ? { ...r, isApproved } : r)));
     }
   }
 
@@ -94,9 +80,7 @@ export function ReviewsManager({
           Published Reviews ({approved.length})
         </h2>
         {approved.length === 0 ? (
-          <p className="font-body text-sm text-brand-slate">
-            No approved reviews yet.
-          </p>
+          <p className="font-body text-sm text-brand-slate">No approved reviews yet.</p>
         ) : (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {approved.map((review) => (
@@ -134,17 +118,10 @@ function ReviewCard({
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-navy/10 font-display text-sm font-bold text-brand-navy">
-            {review.authorName
-              .split(" ")
-              .map((n) => n[0])
-              .join("")
-              .slice(0, 2)
-              .toUpperCase()}
+            {review.authorName.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()}
           </div>
           <div>
-            <p className="font-body text-sm font-semibold text-brand-navy">
-              {review.authorName}
-            </p>
+            <p className="font-body text-sm font-semibold text-brand-navy">{review.authorName}</p>
             <StarRow rating={review.rating} />
           </div>
         </div>

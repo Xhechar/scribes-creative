@@ -25,7 +25,7 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="en-KE"
       className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}
     >
       <body>{children}</body>

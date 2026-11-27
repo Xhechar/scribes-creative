@@ -1,29 +1,32 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    "./app/**/*.{js,ts,jsx,tsx}",
-    "./components/**/*.{js,ts,jsx,tsx}",
-    "./pages/**/*.{js,ts,jsx,tsx}",
-    "./app/globals.css",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
         brand: {
-          navy: "#5241c5", // logo primary blue/purple — used for accents, headings, interactive
-          amber: "#e68e66", // logo orange — secondary accent, hover states
-          red: "#cf564d", // logo red — primary CTAs, registration-mark motif
+          // ── Palette ─────────────────────────────────────────────────
+          // Deep blue is the anchor: text, header, footer, dark bands.
+          // Orange is the action colour: buttons and highlights.
+          // Sky is the fresh secondary: icon wells, tags, hover washes.
+          dark:   "#031273", // brand deep blue (ink + dark surfaces)
+          navy:   "#1D3FD8", // bright cobalt derived from the deep blue: links, icons, active states
+          amber:  "#F47B26", // brand orange: primary buttons, highlights
+          red:    "#CD533B", // brand red: alerts and sale badges only
+          sky:    "#46C2F2", // secondary accent
+          sun:    "#FFC53D", // stars and tiny highlights
 
-          dark: "#160f3a", // very dark purple — ONLY for nav/footer/admin sidebar backgrounds
-          // keeps the multicolour logo always readable
-          paper: "#F7F4EE", // off-white background
-          slate: "#5B5F73", // muted body/secondary text
+          // ── Surfaces ────────────────────────────────────────────────
+          paper:  "#FFFBF6", // warm white page background
+          cream:  "#FFF1E3", // orange-tinted section background
+          mist:   "#EAF4FF", // blue-tinted section background
+          slate:  "#4A5278", // body copy
         },
       },
       fontFamily: {
         display: ["var(--font-display)", "sans-serif"],
-        body: ["var(--font-body)", "sans-serif"],
-        mono: ["var(--font-mono)", "monospace"],
+        body:    ["var(--font-body)", "sans-serif"],
+        mono:    ["var(--font-mono)", "monospace"],
       },
       maxWidth: {
         "8xl": "90rem",

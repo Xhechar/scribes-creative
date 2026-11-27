@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Star } from "lucide-react";
 import { FaGoogle } from "react-icons/fa6";
+import { FadeIn } from "@/components/ui/FadeIn";
 
 interface ReviewItem {
   id: string;
@@ -16,16 +17,13 @@ interface ReviewItem {
 
 function StarRow({ rating }: { rating: number }) {
   return (
-    <div
-      className="flex items-center gap-0.5"
-      aria-label={`${rating} out of 5 stars`}
-    >
+    <div className="flex items-center gap-0.5" aria-label={`${rating} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, i) => (
         <Star
           key={i}
           className={
             i < rating
-              ? "h-3.5 w-3.5 fill-brand-amber text-brand-amber"
+              ? "h-3.5 w-3.5 fill-brand-sun text-brand-sun"
               : "h-3.5 w-3.5 fill-brand-navy/10 text-brand-navy/10"
           }
         />
@@ -57,18 +55,18 @@ export function ReviewsSection({
   return (
     <section className="bg-brand-paper py-20 sm:py-24">
       <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-xl text-center">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-brand-red">
+        <FadeIn className="mx-auto max-w-xl text-center">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-brand-navy">
             What Clients Say
           </span>
-          <h2 className="mt-3 font-display text-3xl font-bold text-brand-navy sm:text-4xl">
+          <h2 className="mt-3 font-display text-3xl font-bold text-brand-dark sm:text-4xl">
             Don&rsquo;t just take our word for it.
           </h2>
 
           {reviewCount > 0 && (
             <div className="mt-5 flex items-center justify-center gap-2">
               <StarRow rating={Math.round(averageRating)} />
-              <span className="font-body text-sm font-semibold text-brand-navy">
+              <span className="font-body text-sm font-semibold text-brand-dark">
                 {averageRating.toFixed(1)}
               </span>
               <span className="font-body text-sm text-brand-slate">
@@ -76,7 +74,7 @@ export function ReviewsSection({
               </span>
             </div>
           )}
-        </div>
+        </FadeIn>
 
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {reviews.map((review, i) => (
@@ -85,11 +83,8 @@ export function ReviewsSection({
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{
-                duration: 0.4,
-                delay: shouldReduceMotion ? 0 : (i % 3) * 0.08,
-              }}
-              className="flex flex-col rounded-2xl border border-brand-navy/10 bg-white p-6 shadow-sm"
+              transition={{ duration: 0.4, delay: shouldReduceMotion ? 0 : (i % 3) * 0.08 }}
+              className="flex flex-col rounded-2xl border border-brand-dark/10 bg-white p-6 shadow-sm"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
@@ -97,7 +92,7 @@ export function ReviewsSection({
                     {initials(review.authorName)}
                   </div>
                   <div>
-                    <p className="font-body text-sm font-semibold text-brand-navy">
+                    <p className="font-body text-sm font-semibold text-brand-dark">
                       {review.authorName}
                     </p>
                     <StarRow rating={review.rating} />

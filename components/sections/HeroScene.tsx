@@ -1,9 +1,9 @@
-const INK = "#160f3a";
-const PURPLE = "#5241c5";
-const AMBER = "#e68e66";
-const RED = "#cf564d";
-const PAPER = "#F7F4EE";
-const SLATE = "#5B5F73";
+const INK = "#031273";
+const PURPLE = "#1D3FD8";
+const AMBER = "#F47B26";
+const RED = "#CD533B";
+const PAPER = "#FFFBF6";
+const SLATE = "#4A5278";
 
 function rise(delay: number) {
   return { animationDelay: `${delay}s` } as const;
@@ -13,6 +13,7 @@ export function HeroScene({ className = "" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 720 560"
+      preserveAspectRatio="xMidYMid slice"
       role="img"
       aria-label="A Scribes print studio: a printed banner above a counter of T-shirts, a mug, a cap and business cards, with a roll-up stand, a logo being designed and stickers on the wall"
       className={className}
@@ -25,8 +26,8 @@ export function HeroScene({ className = "" }: { className?: string }) {
           <circle cx="9" cy="9" r="1.6" fill={PURPLE} opacity="0.2" />
         </pattern>
         <linearGradient id="hs-wall" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#F3F0FD" />
-          <stop offset="1" stopColor="#E4DFF7" />
+          <stop offset="0" stopColor="#F2F8FF" />
+          <stop offset="1" stopColor="#D3E6FF" />
         </linearGradient>
       </defs>
 
@@ -34,7 +35,7 @@ export function HeroScene({ className = "" }: { className?: string }) {
         {/* Room */}
         <rect width="720" height="440" fill="url(#hs-wall)" />
         <rect width="720" height="440" fill="url(#hs-dots)" opacity="0.55" />
-        <rect y="440" width="720" height="120" fill="#D8D1F1" />
+        <rect y="440" width="720" height="120" fill="#C6DBF7" />
         <rect y="440" width="720" height="3" fill={PURPLE} opacity="0.14" />
 
         {/* ── Banner: large-format print ── */}
@@ -157,7 +158,7 @@ export function HeroScene({ className = "" }: { className?: string }) {
         {/* ── Counter ── */}
         <g className="hs-rise" style={rise(0.85)}>
           <rect x="196" y="500" width="500" height="12" rx="6" fill={INK} opacity="0.14" />
-          <rect x="204" y="408" width="484" height="94" fill="#241a5e" />
+          <rect x="204" y="408" width="484" height="94" fill="#0A1C85" />
           <rect x="196" y="392" width="500" height="18" rx="6" fill={INK} />
           {[PURPLE, AMBER, RED, PAPER].map((c, i) => (
             <rect key={c} x={236 + i * 36} y="438" width="28" height="28" rx="4" fill={c} />
@@ -189,7 +190,7 @@ export function HeroScene({ className = "" }: { className?: string }) {
             <path d="M448 392C448 354 476 336 504 340C528 344 538 366 538 392Z" fill={PURPLE} />
             <path d="M494 340C490 358 492 376 494 392" fill="none" stroke="#fff" strokeOpacity="0.4" />
             <circle cx="472" cy="366" r="7" fill={AMBER} stroke="none" />
-            <path d="M452 384C426 376 396 384 390 392H452Z" fill="#3a2f8f" />
+            <path d="M452 384C426 376 396 384 390 392H452Z" fill="#0B24A0" />
             <circle cx="494" cy="339" r="4" fill={INK} stroke="none" />
           </g>
 

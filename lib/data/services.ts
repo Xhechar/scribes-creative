@@ -67,6 +67,19 @@ export const services: ServiceSeed[] = [
     displayOrder: 4,
   },
   {
+    id: "loyalty-cards",
+    categorySlug: "branding-design",
+    name: "Loyalty Cards",
+    slug: "loyalty-cards",
+    description: "Custom loyalty cards to reward your repeat customers.",
+    requirements: [
+      "Existing logo",
+      "Design style preference",
+      "Quantity needed",
+    ],
+    displayOrder: 5,
+  },
+  {
     id: "company-profiles",
     categorySlug: "branding-design",
     name: "Company Profiles & Booklets",
@@ -78,7 +91,7 @@ export const services: ServiceSeed[] = [
       "Photos or visuals to include",
       "Approx. number of pages",
     ],
-    displayOrder: 5,
+    displayOrder: 6,
   },
 
   // Print & Signage
@@ -212,20 +225,6 @@ export const services: ServiceSeed[] = [
     ],
     displayOrder: 4,
   },
-  {
-    id: "tickets",
-    categorySlug: "events-occasions",
-    name: "Tickets",
-    slug: "tickets",
-    description:
-      "Numbered, secure tickets for concerts, church events, and fundraisers.",
-    requirements: [
-      "Event details",
-      "Quantity needed",
-      "Numbering/security features required",
-    ],
-    displayOrder: 5,
-  },
 
   // Branded Merchandise
   {
@@ -292,16 +291,16 @@ export const services: ServiceSeed[] = [
     displayOrder: 1,
   },
   {
-    id: "portrait-photoshoot",
+    id: "photo-frames-mounts",
     categorySlug: "photography",
-    name: "Portrait & Photoshoot Sessions",
-    slug: "portrait-photoshoot",
+    name: "Photo Frames & Mounts",
+    slug: "photo-frames-mounts",
     description:
-      "Individual or group portrait sessions, in-studio or on location.",
+      "Custom framing and mounting for your photos, prints, and artwork.",
     requirements: [
-      "Preferred date",
-      "Number of people",
-      "Studio or on-location",
+      "Photo dimensions",
+      "Frame/mount style preference",
+      "Quantity needed",
     ],
     displayOrder: 2,
   },
@@ -352,12 +351,12 @@ export const services: ServiceSeed[] = [
     displayOrder: 2,
   },
   {
-    id: "hosting-domain",
+    id: "domain-and-email-hosting",
     categorySlug: "web-development",
-    name: "Hosting & Domain Setup",
-    slug: "hosting-domain",
+    name: "Domain Registration & Email Hosting",
+    slug: "domain-and-email-hosting",
     description:
-      "Domain registration and reliable hosting, set up and managed for you.",
+      "Secure your online presence with a custom domain and professional email hosting.",
     requirements: ["Preferred domain name", "Expected traffic/usage"],
     displayOrder: 3,
   },

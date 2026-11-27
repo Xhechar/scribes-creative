@@ -22,10 +22,8 @@ export async function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           {/* Brand */}
           <div>
-            <Logo height={40} variant="dark-bg" showName={true} />
-            <p className="mt-4 font-body text-sm text-brand-paper/70">
-              {siteConfig.tagline}
-            </p>
+            <Logo height={36} variant="dark-bg" showName />
+            <p className="mt-4 font-body text-sm text-brand-paper/70">{siteConfig.tagline}</p>
             <div className="mt-4 flex gap-3">
               {siteConfig.facebookUrl && (
                 <a
@@ -65,21 +63,16 @@ export async function Footer() {
 
           {/* Quick links */}
           <div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-brand-amber">
-              Quick Links
-            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-brand-amber">Quick Links</span>
             <ul className="mt-3 flex flex-col gap-2">
               {[
-                { label: "About Us", href: "/about" },
+                { label: "About Us",  href: "/about" },
                 { label: "Portfolio", href: "/portfolio" },
-                { label: "Blog", href: "/blog" },
-                { label: "Contact", href: "/contact" },
+                { label: "Blog",      href: "/blog" },
+                { label: "Contact",   href: "/contact" },
               ].map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="font-body text-sm text-brand-paper/80 hover:text-brand-paper"
-                  >
+                  <Link href={link.href} className="font-body text-sm text-brand-paper/80 hover:text-brand-paper">
                     {link.label}
                   </Link>
                 </li>
@@ -89,9 +82,7 @@ export async function Footer() {
 
           {/* Services */}
           <div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-brand-amber">
-              Services
-            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-brand-amber">Services</span>
             <ul className="mt-3 flex flex-col gap-2">
               {categories.slice(0, 5).map((category: NavCategory) => (
                 <li key={category.id}>
@@ -108,40 +99,30 @@ export async function Footer() {
 
           {/* Contact */}
           <div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-brand-amber">
-              Get In Touch
-            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-brand-amber">Get In Touch</span>
             <ul className="mt-3 flex flex-col gap-3">
               <li className="flex items-start gap-2">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-amber" />
-                <a
-                  href={`tel:${siteConfig.phone}`}
-                  className="font-body text-sm text-brand-paper/80 hover:text-brand-paper"
-                >
+                <a href={`tel:${siteConfig.phone}`} className="font-body text-sm text-brand-paper/80 hover:text-brand-paper">
                   {siteConfig.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-start gap-2">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-amber" />
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="font-body text-sm text-brand-paper/80 hover:text-brand-paper"
-                >
+                <a href={`mailto:${siteConfig.email}`} className="font-body text-sm text-brand-paper/80 hover:text-brand-paper">
                   {siteConfig.email}
                 </a>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-amber" />
-                <span className="font-body text-sm text-brand-paper/80">
-                  {siteConfig.address}
-                </span>
+                <span className="font-body text-sm text-brand-paper/80">{siteConfig.address}</span>
               </li>
             </ul>
             <a
               href={`https://wa.me/${siteConfig.whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 rounded-md bg-brand-red px-4 py-2 font-body text-sm font-semibold text-brand-paper transition-colors hover:bg-brand-red/90"
+              className="mt-4 inline-flex items-center gap-2 rounded-md bg-brand-amber px-4 py-2 font-body text-sm font-semibold text-brand-dark transition-colors hover:bg-brand-amber/90"
             >
               <FaWhatsapp className="h-4 w-4" />
               Chat on WhatsApp
@@ -160,7 +141,7 @@ export async function Footer() {
       {/* Massive decorative wordmark — uses the business name as typographic texture */}
       <div className="select-none overflow-hidden border-t border-brand-paper/5">
         <p
-          className="font-display font-extrabold leading-none tracking-tighter text-brand-paper/[0.05] text-center"
+          className=" text-center font-display font-extrabold leading-none tracking-tighter text-brand-paper/[0.05]"
           style={{ fontSize: "clamp(80px, 20vw, 260px)" }}
           aria-hidden="true"
         >

@@ -29,30 +29,19 @@ export function TrustStrip({
             className={cn(
               "h-3.5 w-3.5",
               i < Math.round(averageRating)
-                ? "fill-brand-amber text-brand-amber"
+                ? "fill-brand-sun text-brand-sun"
                 : isDark
-                  ? "fill-brand-paper/15 text-brand-paper/15"
-                  : "fill-brand-navy/10 text-brand-navy/10",
+                ? "fill-brand-paper/15 text-brand-paper/15"
+                : "fill-brand-navy/10 text-brand-navy/10"
             )}
           />
         ))}
       </div>
-      <span
-        className={cn(
-          "font-body text-sm font-semibold",
-          isDark ? "text-brand-paper" : "text-brand-navy",
-        )}
-      >
+      <span className={cn("font-body text-sm font-semibold", isDark ? "text-brand-paper" : "text-brand-dark")}>
         {averageRating.toFixed(1)}
       </span>
-      <span
-        className={cn(
-          "font-body text-sm",
-          isDark ? "text-brand-paper/60" : "text-brand-slate",
-        )}
-      >
-        ({reviewCount} review{reviewCount === 1 ? "" : "s"}
-        {label ? ` ${label}` : ""})
+      <span className={cn("font-body text-sm", isDark ? "text-brand-paper/60" : "text-brand-slate")}>
+        ({reviewCount} review{reviewCount === 1 ? "" : "s"}{label ? ` ${label}` : ""})
       </span>
     </div>
   );

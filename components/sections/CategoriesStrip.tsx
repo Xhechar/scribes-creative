@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Palette,
   Printer,
@@ -11,84 +11,93 @@ import {
   Code2,
   Megaphone,
   Landmark,
+  BookOpen,
+  Globe,
+  Star,
+  Shield,
+  Truck,
+  Store,
+  Music,
   ArrowUpRight,
   type LucideIcon,
 } from "lucide-react";
-import { creativeCategories, utilityCategories } from "@/lib/data/categories";
+import type { NavCategory } from "@/types";
+import { cn } from "@/lib/utils";
 
 const iconMap: Record<string, LucideIcon> = {
-  Palette,
-  Printer,
-  Heart,
-  Shirt,
-  Camera,
-  Code2,
-  Megaphone,
-  Landmark,
+  Palette, Printer, Heart, Shirt, Camera, Code2, Megaphone, Landmark,
+  BookOpen, Globe, Star, Shield, Truck, Store, Music,
 };
 
-// Cycles the three accent colors across the cards so color becomes a
-// wayfinding device rather than a one-off decoration.
-const accents = ["bg-brand-navy", "bg-brand-red", "bg-brand-amber"];
+/**
+ * "What we do": a compact, image-free quick-nav to the service lines.
+ * Deliberately low-key so the hero and portfolio carry the visuals. Same
+ * rounded cards, mist icon chips and orange hover as the rest of the site.
+ * Walk-in (utility) services sit in the same grid with a dashed outline.
+ */
+export function CategoriesStrip({
+  creative,
+  utility,
+}: {
+  creative: NavCategory[];
+  utility: NavCategory[];
+}) {
+  const reduce = useReducedMotion();
+  const tiles = [
+    ...creative.map((c) => ({ c, walkIn: false })),
+    ...utility.map((c) => ({ c, walkIn: true })),
+  ];
 
-export function CategoriesStrip() {
   return (
-    <section className="border-y border-brand-navy/10 bg-brand-paper py-16 sm:py-20">
+    <section id="what-we-do" className="scroll-mt-20 bg-brand-paper py-12 sm:py-14">
       <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex items-end justify-between">
-          <h2 className="font-display text-2xl font-bold text-brand-navy sm:text-3xl">
-            What We Do
-          </h2>
-          <span className="hidden font-mono text-xs uppercase tracking-[0.15em] text-brand-slate sm:block">
-            8 Service Lines
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <h2 className="font-display text-2xl font-extrabold text-brand-dark sm:text-3xl">What we do</h2>
+          <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-brand-slate sm:block">
+            {creative.length} service lines
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {creativeCategories.map((category, i) => {
-            const Icon = iconMap[category.icon as string];
+        <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-4">
+          {tiles.map(({ c: category, walkIn }, i) => {
+            const Icon = (category.icon && iconMap[category.icon]) || Palette;
             return (
               <motion.div
                 key={category.id}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: reduce ? 0 : 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.4, delay: (i % 4) * 0.05 }}
+                viewport={{ once: true, margin: "-30px" }}
+                transition={{ duration: 0.35, delay: reduce ? 0 : (i % 4) * 0.05 }}
               >
                 <Link
                   href={`/services/${category.slug}`}
-                  className="group relative flex h-full flex-col gap-3 overflow-hidden rounded-lg border border-brand-navy/10 bg-white p-5 transition-shadow hover:shadow-md"
+                  className={cn(
+                    "group flex h-full items-center gap-3.5 rounded-2xl border p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-brand-amber/60 hover:shadow-md hover:shadow-brand-dark/5",
+                    walkIn
+                      ? "border-dashed border-brand-navy/25 bg-brand-mist/60"
+                      : "border-brand-dark/10 bg-white"
+                  )}
                 >
-                  <span
-                    className={`absolute left-0 top-0 h-full w-1 ${accents[i % accents.length]}`}
-                  />
-                  {Icon && <Icon className="h-6 w-6 text-brand-navy" />}
-                  <span className="font-body text-sm font-semibold leading-tight text-brand-navy">
-                    {category.name}
+                  <span className="inline-flex h-10 w-10 shrink-0 min-[480px]:h-11 min-[480px]:w-11 items-center justify-center rounded-xl bg-brand-mist text-brand-navy transition-colors group-hover:bg-brand-amber group-hover:text-brand-dark">
+                    <Icon className="h-5 w-5" aria-hidden />
                   </span>
-                  <ArrowUpRight className="absolute right-4 top-5 h-4 w-4 text-brand-navy/20 transition-colors group-hover:text-brand-red" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-body text-[0.95rem] font-semibold leading-tight text-brand-dark">
+                      {category.name}
+                    </span>
+                    <span className="mt-0.5 hidden truncate font-body text-xs min-[480px]:block text-brand-slate">
+                      {walkIn ? "Walk-in service" : category.description}
+                    </span>
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-brand-navy/30 transition group-hover:text-brand-amber"
+                    aria-hidden
+                  />
                 </Link>
               </motion.div>
             );
           })}
         </div>
-
-        {utilityCategories.length > 0 && (
-          <div className="mt-6 flex flex-wrap items-center gap-3 rounded-lg bg-brand-navy/[0.03] p-4">
-            <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-brand-slate">
-              Also need a document or government service done?
-            </span>
-            {utilityCategories.map((category) => (
-              <Link
-                key={category.id}
-                href={`/services/${category.slug}`}
-                className="font-body text-sm font-medium text-brand-navy underline decoration-brand-amber decoration-2 underline-offset-4 hover:text-brand-red"
-              >
-                {category.name} →
-              </Link>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );
