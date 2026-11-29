@@ -34,10 +34,10 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const HERO_IMAGE =
-  "https://res.cloudinary.com/dakyiye2e/image/upload/v1786872373/sfhbmxjbex4nep90aelb.png";
+  "https://res.cloudinary.com/dakyiye2e/image/upload/v1795948354/lsvtogfrwpbaech4l3ab.png";
 
 const STORY_IMAGE =
-  "https://res.cloudinary.com/dakyiye2e/image/upload/v1785140638/t9hoi7lwcyc8izhiexrr.png";
+  "https://res.cloudinary.com/dakyiye2e/image/upload/v1795948434/a7litehh0n6ctrykzbqa.png";
 
 const iconMap: Record<string, LucideIcon> = {
   Palette, Printer, Heart, Shirt, Camera, Code2, Megaphone,

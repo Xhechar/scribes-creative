@@ -63,14 +63,14 @@ export const serviceImages: Record<string, string> = {
 
   // Photography
   "event-photography": "https://res.cloudinary.com/dakyiye2e/image/upload/v1795799995/kmwrsukracf2zia5ffxy.png",
-  "photo-frames-mounts": "https://res.cloudinary.com/dakyiye2e/image/upload/v1795800023/cnlhzcr9hg3escg2ul0r.png",
+  "portrait-photoshoot": "https://res.cloudinary.com/dakyiye2e/image/upload/v1795800023/cnlhzcr9hg3escg2ul0r.png",
   "product-photography": "https://res.cloudinary.com/dakyiye2e/image/upload/v1795799995/kmwrsukracf2zia5ffxy.png",
   "passport-photos": "https://res.cloudinary.com/dakyiye2e/image/upload/v1795800068/hvpdy07qvzyxxytmxov6.png",
 
   // Web Development
   "website-design-development": "https://res.cloudinary.com/dakyiye2e/image/upload/v1795800263/daupra4hoc2itkaogai8.png",
   "website-maintenance": "https://res.cloudinary.com/dakyiye2e/image/upload/v1795800449/hi50mijnmohpeljaaq58.png",
-  "domain-and-email-hosting": "https://res.cloudinary.com/dakyiye2e/image/upload/v1795800573/s6onxyboxjocxpcszzvl.png",
+  "hosting-domain": "https://res.cloudinary.com/dakyiye2e/image/upload/v1795800573/s6onxyboxjocxpcszzvl.png",
 };
 
 /**
