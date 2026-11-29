@@ -72,10 +72,9 @@ export function Hero({ slides, rating, reviewCount, slideSeconds = 7 }: HeroProp
   const [active, setActive] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const [userPaused, setUserPaused] = useState(false);
-  const [hovering, setHovering] = useState(false);
-  const [focusWithin, setFocusWithin] = useState(false);
 
-  const paused = userPaused || hovering || focusWithin;
+  // Only the pause button stops the slideshow (hovering or focusing does not).
+  const paused = userPaused;
   const autoplay = !reduce && count > 1;
   const showRating = typeof rating === "number" && rating > 0 && (reviewCount ?? 0) > 0;
 
@@ -99,10 +98,6 @@ export function Hero({ slides, rating, reviewCount, slideSeconds = 7 }: HeroProp
       aria-roledescription="carousel"
       aria-label="What we do"
       className="relative isolate overflow-hidden"
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
-      onFocus={() => setFocusWithin(true)}
-      onBlur={() => setFocusWithin(false)}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") go(active + 1);
         if (e.key === "ArrowLeft") go(active - 1);

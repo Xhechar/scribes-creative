@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   description:
     "Branding tips, print guides, and business advice from Scribes Creative Solutions in Eldoret.",
 };
+export const dynamic = "force-dynamic";
 
 function formatDate(date: Date | null) {
   if (!date) return "";

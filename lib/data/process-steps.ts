@@ -20,7 +20,7 @@ export const processSteps: ProcessStepSeed[] = [
     stepNumber: 2,
     title: "Concept",
     description:
-      "We sketch directions — color, type, tone — until one truly fits your brand.",
+      "We sketch directions - color, type, tone - until one truly fits your brand.",
     displayOrder: 2,
   },
   {
@@ -28,7 +28,7 @@ export const processSteps: ProcessStepSeed[] = [
     stepNumber: 3,
     title: "Design & Produce",
     description:
-      "From final digital files to printed, signed, or built — we bring it to life.",
+      "From final digital files to printed, signed, or built - we bring it to life.",
     displayOrder: 3,
   },
   {
@@ -36,7 +36,7 @@ export const processSteps: ProcessStepSeed[] = [
     stepNumber: 4,
     title: "Launch",
     description:
-      "Your new identity goes live — on your shopfront, packaging, and website.",
+      "Your new identity goes live - on your shopfront, packaging, and website.",
     displayOrder: 4,
   },
 ];

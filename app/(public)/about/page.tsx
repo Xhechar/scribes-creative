@@ -31,23 +31,13 @@ export const metadata: Metadata = {
   description:
     "Scribes Creative Solutions is an Eldoret-based branding, print, and digital studio helping businesses build an identity people remember.",
 };
-
-// ── Image URLs ────────────────────────────────────────────────────────────────
-// Paste your Cloudinary URLs here. Generate them in the Cloudinary dashboard
-// (Media Library → share / copy URL) or via the admin image uploader.
-// The presets below handle resizing, format conversion and compression automatically.
+export const dynamic = "force-dynamic";
 
 const HERO_IMAGE =
-  "https://picsum.photos/seed/scribes-about-hero/800/1000";
-  // TODO: replace ↑ with your Cloudinary URL, e.g.:
-  // "https://res.cloudinary.com/yourcloud/image/upload/v1234567890/about-hero.jpg"
+  "https://res.cloudinary.com/dakyiye2e/image/upload/v1786872373/sfhbmxjbex4nep90aelb.png";
 
 const STORY_IMAGE =
-  "https://picsum.photos/seed/scribes-about-process/800/600";
-  // TODO: replace ↑ with your Cloudinary URL, e.g.:
-  // "https://res.cloudinary.com/yourcloud/image/upload/v1234567890/about-team.jpg"
-
-// ── Static data ───────────────────────────────────────────────────────────────
+  "https://res.cloudinary.com/dakyiye2e/image/upload/v1785140638/t9hoi7lwcyc8izhiexrr.png";
 
 const iconMap: Record<string, LucideIcon> = {
   Palette, Printer, Heart, Shirt, Camera, Code2, Megaphone,
@@ -81,7 +71,7 @@ export default async function AboutPage() {
 
   const stats = [
     { value: "10+",                   label: "Years In Business" }, // TODO: confirm real figure
-    { value: "500+",                  label: "Projects Delivered" }, // TODO: confirm real figure
+    { value: "212+",                  label: "Projects Delivered" }, // TODO: confirm real figure
     { value: `${categories.length}`, label: "Service Lines" },
   ];
 

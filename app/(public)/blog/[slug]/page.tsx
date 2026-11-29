@@ -13,6 +13,8 @@ import {
   getCloudinaryBlurUrl,
 } from "@/lib/utils/cloudinary";
 
+export const dynamic = "force-dynamic";
+
 export async function generateStaticParams() {
   const posts = await getAllPosts();
   return posts.map((p: { slug: string }) => ({ slug: p.slug }));
